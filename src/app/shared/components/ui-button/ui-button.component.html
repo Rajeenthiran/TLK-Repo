@@ -1,0 +1,8 @@
+<button [type]="type" [disabled]="disabled" [ngClass]="[
+    'btn',
+    'btn-' + variant,
+    'btn-' + size,
+    fullWidth ? 'btn-full' : ''
+  ]" (click)="handleClick($event)">
+    <ng-content></ng-content>
+</button>

@@ -1,0 +1,129 @@
+<div class="checkout-container">
+    <div class="checkout-header">
+        <a routerLink="/cart" class="back-link">&larr; Back to Cart</a>
+        <h1>Secure Checkout</h1>
+    </div>
+
+    <div class="checkout-layout">
+        <!-- Form Section -->
+        <div class="checkout-form-section">
+            <div class="form-card">
+                <h2>Delivery Details</h2>
+
+                <div class="error-banner" *ngIf="errorMsg">
+                    {{ errorMsg }}
+                </div>
+
+                <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()" class="delivery-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" formControlName="fullName" placeholder="John Doe"
+                            [class.invalid]="checkoutForm.get('fullName')?.invalid && checkoutForm.get('fullName')?.touched">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Street Address</label>
+                        <input type="text" id="address" formControlName="address" placeholder="123 Signature Ave"
+                            [class.invalid]="checkoutForm.get('address')?.invalid && checkoutForm.get('address')?.touched">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="province">Province</label>
+                            <select id="province" formControlName="province">
+                                <option value="Ontario">Ontario</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <select id="city" formControlName="city"
+                                [class.invalid]="checkoutForm.get('city')?.invalid && checkoutForm.get('city')?.touched">
+                                <option value="" disabled selected>Select your city</option>
+                                <option *ngFor="let cityItem of availableCities" [value]="cityItem.city">
+                                    {{ cityItem.city }}
+                                </option>
+                            </select>
+                            <p class="city-hint" *ngIf="availableCities.length === 0">No cities available. Contact
+                                support.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipCode">Zip Code</label>
+                            <input type="text" id="zipCode" formControlName="zipCode" placeholder="M5V 2H1"
+                                [class.invalid]="checkoutForm.get('zipCode')?.invalid && checkoutForm.get('zipCode')?.touched">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" formControlName="phone" placeholder="(555) 123-4567"
+                                [class.invalid]="checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instructions">Delivery Instructions (Optional)</label>
+                        <textarea id="instructions" formControlName="instructions" placeholder="E.g. Leave at door..."
+                            rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card payment-info">
+                <h2>Payment Details</h2>
+                <p class="note">This is a premium demo. Payment processing will be integrated soon.</p>
+                <div class="dummy-card-element">
+                    <span>💳 Card Number</span>
+                    <span>MM/YY CVV</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="checkout-summary-section">
+            <div class="summary-card">
+                <h2>Your Order</h2>
+
+                <div class="order-items-scroll">
+                    <div class="mini-item" *ngFor="let item of cartItems">
+                        <div class="mini-qty">{{ item.quantity }}x</div>
+                        <div class="mini-name">{{ item.menuItem.name }}</div>
+                        <div class="mini-price">${{ (item.menuItem.price * item.quantity) | number:'1.2-2' }}</div>
+                    </div>
+                </div>
+
+                <hr class="summary-divider" />
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>${{ subtotal | number:'1.2-2' }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span>${{ deliveryFee | number:'1.2-2' }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax ({{ taxRate * 100 | number:'1.0-1' }}%)</span>
+                    <span>${{ taxAmount | number:'1.2-2' }}</span>
+                </div>
+
+                <hr class="summary-divider" />
+
+                <div class="summary-row total">
+                    <span>Total To Pay</span>
+                    <span>${{ finalTotal | number:'1.2-2' }}</span>
+                </div>
+
+                <div class="checkout-actions">
+                    <app-ui-button variant="primary" size="lg" [fullWidth]="true"
+                        [disabled]="checkoutForm.invalid || isProcessing || cartItems.length === 0"
+                        (onClick)="placeOrder()">
+                        {{ isProcessing ? 'Processing Order...' : 'Place Order' }}
+                    </app-ui-button>
+                    <p class="terms-note">By placing your order, you agree to our Terms of Service and Privacy Policy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

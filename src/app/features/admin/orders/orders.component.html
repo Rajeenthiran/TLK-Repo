@@ -1,0 +1,67 @@
+<div class="orders-admin-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1>Orders Management</h1>
+            <p>Review customer orders and update their delivery status.</p>
+        </div>
+    </div>
+
+    <div class="table-container" *ngIf="(orders$ | async) as orders">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Customer Info</th>
+                    <th>Items</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let order of orders">
+                    <td>
+                        <div class="order-id">#{{ order.id ? (order.id | slice:0:8 | uppercase) : '...' }}</div>
+                    </td>
+                    <td>
+                        <div class="date-time">
+                            <span>{{ order.createdAt | date:'shortDate' }}</span>
+                            <span class="time">{{ order.createdAt | date:'shortTime' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="customer-info" [title]="order.deliveryAddress">
+                            {{ order.deliveryAddress }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="order-items-summary">
+                            <span *ngFor="let item of order.items" class="item-tag">
+                                {{ item.quantity }}x {{ item.menuItem.name }}
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="amount-val">${{ order.totalAmount | number:'1.2-2' }}</div>
+                    </td>
+                    <td>
+                        <select class="status-select" [ngClass]="order.status" [ngModel]="order.status"
+                            (ngModelChange)="updateStatus(order, $event)">
+                            <option value="pending">Pending</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="out_for_delivery">Delivering</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="empty-state" *ngIf="orders.length === 0">
+            <div class="empty-icon">🧾</div>
+            <h3>No Orders Yet</h3>
+            <p>There are currently no orders in the system.</p>
+        </div>
+    </div>
+</div>

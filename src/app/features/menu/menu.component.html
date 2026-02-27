@@ -1,0 +1,56 @@
+<div class="menu-container">
+    <div class="menu-header">
+        <h1>Our Menu</h1>
+        <p>An exquisite collection of artisanal dishes, crafted for the most discerning palates.</p>
+    </div>
+
+    <div class="menu-layout">
+        <!-- Sidebar Categories -->
+        <aside class="menu-sidebar">
+            <h3>Categories</h3>
+            <ul class="category-list">
+                <li>
+                    <button class="category-btn" [class.active]="(selectedCategory$ | async) === null"
+                        (click)="selectCategory(null)">
+                        All Items
+                    </button>
+                </li>
+                <li *ngFor="let cat of categories$ | async">
+                    <button class="category-btn" [class.active]="(selectedCategory$ | async) === cat.id"
+                        (click)="selectCategory(cat.id!)">
+                        {{ cat.name }}
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Menu Items Grid -->
+        <main class="menu-content">
+            <ng-container *ngIf="(menuItems$ | async) as items; else loadingTpl">
+
+                <div class="menu-grid" *ngIf="items.length > 0; else emptyTpl">
+                    <app-ui-card *ngFor="let item of items" [title]="item.name" [subtitle]="item.description"
+                        [imageUrl]="item.imageUrl" [hoverable]="true">
+                        <p class="price-tag">${{ item.price | number:'1.2-2' }}</p>
+                    </app-ui-card>
+                </div>
+
+                <ng-template #emptyTpl>
+                    <div class="empty-state">
+                        <p>No items found in this category.</p>
+                        <p *ngIf="(categories$ | async)?.length === 0" class="empty-note">
+                            (Admins, please add categories and products from the dashboard.)
+                        </p>
+                    </div>
+                </ng-template>
+            </ng-container>
+
+            <ng-template #loadingTpl>
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading menu...</p>
+                </div>
+            </ng-template>
+        </main>
+    </div>
+</div>

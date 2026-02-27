@@ -1,0 +1,71 @@
+<div class="dashboard-container">
+    <div class="header">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back to the management portal.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <h3>Total Revenue</h3>
+                <p class="stat-value">${{ totalRevenue | number:'1.2-2' }}</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🧾</div>
+            <div class="stat-info">
+                <h3>Total Orders</h3>
+                <p class="stat-value">{{ totalOrders }}</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+                <h3>Active Orders</h3>
+                <p class="stat-value">{{ activeOrders }}</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🍽️</div>
+            <div class="stat-info">
+                <h3>Menu Items</h3>
+                <p class="stat-value">{{ totalProducts }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="recent-activity">
+        <h2>Recent Orders</h2>
+        <div class="table-container" *ngIf="recentOrders.length > 0; else noOrders">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Customer / Address</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let order of recentOrders">
+                        <td>#{{ order.id ? (order.id | slice:0:8 | uppercase) : '...' }}</td>
+                        <td>{{ order.createdAt | date:'short' }}</td>
+                        <td>
+                            <div class="truncate-text" [title]="order.deliveryAddress">{{ order.deliveryAddress }}</div>
+                        </td>
+                        <td>${{ order.totalAmount | number:'1.2-2' }}</td>
+                        <td>
+                            <span class="status-badge" [ngClass]="order.status">{{ getStatusFormatted(order.status)
+                                }}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ng-template #noOrders>
+            <div class="empty-state">No recent orders found.</div>
+        </ng-template>
+    </div>
+</div>

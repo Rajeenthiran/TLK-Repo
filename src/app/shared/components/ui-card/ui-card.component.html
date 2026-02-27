@@ -1,0 +1,19 @@
+<div class="card" [ngClass]="{ 'card-hoverable': hoverable }" (click)="onClick()">
+    <div class="card-image-wrapper" *ngIf="imageUrl">
+        <img [src]="imageUrl" [alt]="title || 'Card Image'" class="card-image" loading="lazy" />
+        <span class="card-badge" *ngIf="badge">{{ badge }}</span>
+    </div>
+
+    <div class="card-content">
+        <h3 class="card-title" *ngIf="title">{{ title }}</h3>
+        <p class="card-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+
+        <div class="card-body">
+            <ng-content></ng-content>
+        </div>
+
+        <div class="card-actions">
+            <ng-content select="[card-actions]"></ng-content>
+        </div>
+    </div>
+</div>

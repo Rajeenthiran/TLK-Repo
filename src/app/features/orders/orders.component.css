@@ -1,0 +1,228 @@
+.orders-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+}
+
+.orders-header {
+    margin-bottom: var(--spacing-2xl);
+    text-align: center;
+}
+
+.orders-header h1 {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+}
+
+.orders-header p {
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.order-card {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.order-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-md);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--color-bg-tertiary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.order-id {
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.order-date {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Status variants */
+.pending {
+    background-color: rgba(255, 204, 0, 0.1);
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
+}
+
+.preparing {
+    background-color: rgba(51, 153, 255, 0.1);
+    color: #3399ff;
+    border: 1px solid #3399ff;
+}
+
+.out_for_delivery {
+    background-color: rgba(153, 51, 255, 0.1);
+    color: #9933ff;
+    border: 1px solid #9933ff;
+}
+
+.delivered {
+    background-color: rgba(51, 255, 153, 0.1);
+    color: #33ff99;
+    border: 1px solid #33ff99;
+}
+
+.cancelled {
+    background-color: rgba(255, 51, 102, 0.1);
+    color: #ff3366;
+    border: 1px solid #ff3366;
+}
+
+.order-card-body {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px dashed var(--color-border);
+}
+
+.item-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+}
+
+.item-qty {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    width: 30px;
+}
+
+.item-name {
+    color: var(--color-text-primary);
+}
+
+.order-details {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.order-card-footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.total-amount {
+    font-size: 1.1rem;
+}
+
+.total-amount .label {
+    color: var(--color-text-secondary);
+    margin-right: var(--spacing-sm);
+}
+
+.total-amount .value {
+    font-weight: 800;
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+}
+
+/* Empty & Loading states */
+.empty-state,
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2xl);
+    text-align: center;
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--color-border);
+    min-height: 50vh;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.8;
+}
+
+.empty-state h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-state p {
+    color: var(--color-text-secondary);
+    max-width: 400px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--color-accent);
+    animation: spin 1s ease-in-out infinite;
+    margin-bottom: var(--spacing-md);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mt-large {
+    margin-top: var(--spacing-xl);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .order-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .header-right {
+        width: 100%;
+    }
+}

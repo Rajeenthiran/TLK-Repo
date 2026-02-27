@@ -1,0 +1,63 @@
+<header class="navbar">
+    <div class="navbar-container">
+        <a routerLink="/" class="logo">
+            <span class="logo-text">The Lucky Kitchen</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="nav-links desktop-only">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                class="nav-link">Home</a>
+            <a routerLink="/menu" routerLinkActive="active" class="nav-link">Menu</a>
+            <a routerLink="/about" routerLinkActive="active" class="nav-link">About Us</a>
+            <a routerLink="/contact" routerLinkActive="active" class="nav-link">Contact Us</a>
+
+            <!-- Only Admins -->
+            <a *ngIf="auth.currentUserSig()?.role === 'admin'" routerLink="/admin" routerLinkActive="active"
+                class="nav-link">Admin Dashboard</a>
+        </nav>
+
+
+        <div class="nav-actions desktop-only">
+            <!-- Removed Login/Signup -->
+
+            <ng-template #loggedInDesktop>
+                <div class="user-menu">
+                    <span class="user-greeting">Hi, {{ auth.currentUserSig()?.displayName || 'User' }}</span>
+                    <app-ui-button (onClick)="logout()" variant="outline" size="sm">Logout</app-ui-button>
+                </div>
+            </ng-template>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button class="menu-toggle mobile-only" [class.active]="isMenuOpen" (click)="toggleMenu()"
+            aria-label="Toggle Menu">
+            <span class="hamburger-line line-1"></span>
+            <span class="hamburger-line line-2"></span>
+            <span class="hamburger-line line-3"></span>
+        </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-menu" [class.open]="isMenuOpen">
+        <div class="mobile-links-container">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleMenu()"
+                class="mobile-link">Home</a>
+            <a routerLink="/menu" routerLinkActive="active" (click)="toggleMenu()" class="mobile-link">Menu</a>
+            <a routerLink="/about" routerLinkActive="active" (click)="toggleMenu()" class="mobile-link">About Us</a>
+            <a routerLink="/contact" routerLinkActive="active" (click)="toggleMenu()" class="mobile-link">Contact Us</a>
+
+            <a *ngIf="auth.currentUserSig()?.role === 'admin'" routerLink="/admin" routerLinkActive="active"
+                (click)="toggleMenu()" class="mobile-link">Admin Dashboard</a>
+
+            <div class="mobile-divider"></div>
+
+            <ng-template [ngIf]="auth.currentUserSig()">
+                <span class="mobile-link" style="font-size: 1rem; opacity: 0.6; pointer-events: none;">Hi, {{
+                    auth.currentUserSig()?.displayName || 'Guest' }}</span>
+                <button class="mobile-link" style="font-size: 1.2rem; cursor: pointer; background: none; border: none;"
+                    (click)="logout()">Logout</button>
+            </ng-template>
+        </div>
+    </div>
+</header>

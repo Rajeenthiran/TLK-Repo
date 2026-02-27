@@ -1,0 +1,183 @@
+.about-container {
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.about-hero {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 223, 0, 0.1);
+    border: 1px solid #FFDF00;
+    color: #FFDF00;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 480px) {
+    .about-hero h1 {
+        font-size: 2.2rem;
+    }
+}
+
+.accent-gold {
+    color: #FFDF00;
+}
+
+.about-hero p {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-bottom: 8rem;
+}
+
+.text-block h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: #FFDF00;
+}
+
+@media (max-width: 480px) {
+    .text-block h2 {
+        font-size: 1.8rem;
+    }
+}
+
+.text-block p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+}
+
+.image-block {
+    height: 500px;
+}
+
+.philosophy-image {
+    height: 100%;
+    width: 100%;
+    border-radius: 2rem;
+    background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80') center/cover no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.commitment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 8rem;
+}
+
+.commitment-card {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.commitment-card:hover {
+    transform: translateY(-10px);
+}
+
+.commitment-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.commitment-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #FFDF00;
+}
+
+.commitment-card p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+.cta-section {
+    padding: 5rem 3rem;
+    text-align: center;
+    border-radius: 3rem;
+    background: rgba(255, 223, 0, 0.03) !important;
+}
+
+.cta-section h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.cta-section p {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 3rem;
+}
+
+.cta-actions {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+@media (max-width: 968px) {
+    .section-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .commitment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+    }
+}

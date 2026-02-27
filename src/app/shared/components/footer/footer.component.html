@@ -1,0 +1,55 @@
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2 class="logo-text">The Lucky Kitchen</h2>
+                <p class="brand-desc">An exclusive culinary destination where world-class cuisine meets artisanal
+                    excellence.</p>
+                <div class="footer-contact-info">
+                    <p><span>📍</span> 2201 Finch Ave W, North York, ON M9M 2Y9</p>
+                    <p><span>📞</span> (416) 746-9500</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Twitter">TW</a>
+                    <a href="#" aria-label="Facebook">FB</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a routerLink="/">Home</a></li>
+                    <li><a routerLink="/menu">Our Menu</a></li>
+                    <li><a routerLink="/featured">Featured</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Support</h3>
+                <ul>
+                    <li><a routerLink="/about">Our Philosophy</a></li>
+                    <li><a routerLink="/contact">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h3>Stay Updated</h3>
+                <p>Subscribe for exclusive offers and new menu items.</p>
+                <form class="newsletter-form" (submit)="subscribe($event)">
+                    <input type="email" placeholder="Email Address" required />
+                    <app-ui-button type="submit" variant="primary">Subscribe</app-ui-button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {{ currentYear }} The Lucky Kitchen. All rights reserved.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>

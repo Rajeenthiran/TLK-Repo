@@ -1,0 +1,65 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <a routerLink="/" class="back-link">&larr; Back to Home</a>
+            <h2>Create an Account</h2>
+            <p>Join The Lucky Kitchen for a premium dining experience.</p>
+        </div>
+
+        <div class="error-banner" *ngIf="errorMsg">
+            {{ errorMsg }}
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+            <div class="form-group">
+                <label for="displayName">Full Name</label>
+                <input type="text" id="displayName" formControlName="displayName" placeholder="John Doe"
+                    [class.invalid]="registerForm.get('displayName')?.invalid && registerForm.get('displayName')?.touched" />
+                <span class="error-text"
+                    *ngIf="registerForm.get('displayName')?.invalid && registerForm.get('displayName')?.touched">
+                    Name is required (min 2 characters).
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" formControlName="email" placeholder="your@email.com"
+                    [class.invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" />
+                <span class="error-text"
+                    *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                    Please enter a valid email address.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" formControlName="password" placeholder="Create a password"
+                    [class.invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" />
+                <span class="error-text"
+                    *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                    Password must be at least 6 characters.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" formControlName="confirmPassword"
+                    placeholder="Confirm your password"
+                    [class.invalid]="(registerForm.get('confirmPassword')?.touched || registerForm.touched) && registerForm.hasError('mismatch')" />
+                <span class="error-text"
+                    *ngIf="(registerForm.get('confirmPassword')?.touched || registerForm.touched) && registerForm.hasError('mismatch')">
+                    Passwords do not match.
+                </span>
+            </div>
+
+            <app-ui-button type="submit" variant="primary" size="lg" [fullWidth]="true"
+                [disabled]="registerForm.invalid || isLoading">
+                {{ isLoading ? 'Creating account...' : 'Create Account' }}
+            </app-ui-button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a routerLink="/login">Log In</a></p>
+        </div>
+    </div>
+</div>

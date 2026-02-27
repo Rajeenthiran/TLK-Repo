@@ -1,0 +1,85 @@
+<div class="categories-admin-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1>Categories Management</h1>
+            <p>Organize your products into logical menu sections.</p>
+        </div>
+        <div class="header-actions">
+            <app-ui-button variant="primary" (onClick)="openCategoryModal()">
+                + Add New Category
+            </app-ui-button>
+        </div>
+    </div>
+
+    <div class="table-container" *ngIf="(categories$ | async) as categories">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Sort Order</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let category of categories">
+                    <td>
+                        <strong>{{ category.name }}</strong>
+                    </td>
+                    <td><span class="category-badge">{{ category.order }}</span></td>
+                    <td class="actions-cell">
+                        <button class="action-btn edit" (click)="openCategoryModal(category)"
+                            aria-label="Edit category">Edit</button>
+                        <button class="action-btn delete" (click)="deleteCategory(category.id!)"
+                            aria-label="Delete category">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="empty-state" *ngIf="categories.length === 0">
+            <div class="empty-icon">📁</div>
+            <h3>No Categories Found</h3>
+            <p>Start organizing your menu by adding the first category.</p>
+            <app-ui-button variant="outline" class="mt-md" (onClick)="openCategoryModal()">Add Category</app-ui-button>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Category Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h2>{{ editingCategoryId ? 'Edit Category' : 'Add New Category' }}</h2>
+            <button class="close-btn" (click)="closeModal()">&times;</button>
+        </div>
+
+        <form [formGroup]="categoryForm" (ngSubmit)="saveCategory()">
+            <div class="form-group">
+                <label for="name">Category Name *</label>
+                <input id="name" type="text" formControlName="name" class="form-control" placeholder="e.g. Starters">
+                <div class="error-msg" *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched">
+                    Name is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="order">Sort Order *</label>
+                <input id="order" type="number" formControlName="order" class="form-control" min="0" step="1">
+                <div class="error-msg" *ngIf="categoryForm.get('order')?.invalid && categoryForm.get('order')?.touched">
+                    Valid sort order is required (determines display sequence)
+                </div>
+                <p class="help-text">Lower numbers appear first (e.g., 0, 1, 2).</p>
+            </div>
+
+            <div class="error-msg global-error" *ngIf="submitError">
+                {{ submitError }}
+            </div>
+
+            <div class="modal-footer">
+                <app-ui-button type="button" variant="outline" (onClick)="closeModal()">Cancel</app-ui-button>
+                <app-ui-button type="submit" variant="primary" [disabled]="categoryForm.invalid">Save
+                    Category</app-ui-button>
+            </div>
+        </form>
+    </div>
+</div>

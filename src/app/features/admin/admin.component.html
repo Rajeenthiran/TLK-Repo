@@ -1,0 +1,46 @@
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <h2>TLK Admin</h2>
+            <p>Management Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a routerLink="/admin/categories" routerLinkActive="active" class="nav-item">
+                <span class="icon">📁</span> Categories
+            </a>
+            <a routerLink="/admin/products" routerLinkActive="active" class="nav-item">
+                <span class="icon">🍽️</span> Products
+            </a>
+            <a routerLink="/admin/orders" routerLinkActive="active" class="nav-item">
+                <span class="icon">🧾</span> Orders
+            </a>
+            <a routerLink="/admin/settings" routerLinkActive="active" class="nav-item">
+                <span class="icon">⚙️</span> Settings
+            </a>
+            <!-- 
+      <a routerLink="/admin/users" routerLinkActive="active" class="nav-item">
+        <span class="icon">👥</span> Users
+      </a>
+      -->
+        </nav>
+
+        <div class="sidebar-footer">
+            <a routerLink="/" class="nav-item back-home">
+                <span class="icon">&larr;</span> Storefront
+            </a>
+            <button class="nav-item exit-btn" (click)="logout()">
+                <span class="icon">🚪</span> Sign Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+        <router-outlet></router-outlet>
+    </main>
+</div>

@@ -1,0 +1,84 @@
+<div class="settings-container">
+    <header class="settings-header">
+        <h1>Global Settings</h1>
+        <p>Manage delivery rates and tax configuration</p>
+    </header>
+
+    <div class="settings-grid">
+        <!-- Tax Configuration -->
+        <section class="settings-card">
+            <div class="card-header">
+                <span class="icon">💰</span>
+                <h2>Tax Configuration</h2>
+            </div>
+            <form [formGroup]="taxForm" (ngSubmit)="saveTax()" class="settings-form">
+                <div class="form-group">
+                    <label for="taxRate">Global Tax Rate (%)</label>
+                    <div class="input-with-symbol">
+                        <input type="number" id="taxRate" formControlName="taxRate" step="0.01">
+                        <span class="symbol">%</span>
+                    </div>
+                    <p class="field-hint">Applied to the subtotal + delivery fee during checkout.</p>
+                </div>
+                <app-ui-button variant="primary" size="md" [disabled]="taxForm.invalid || isSavingTax">
+                    {{ isSavingTax ? 'Saving...' : 'Update Tax Rate' }}
+                </app-ui-button>
+            </form>
+        </section>
+
+        <!-- Delivery Fee Management -->
+        <section class="settings-card fee-management">
+            <div class="card-header">
+                <span class="icon">🚚</span>
+                <h2>Delivery Fees by City</h2>
+            </div>
+
+            <form [formGroup]="feeForm" (ngSubmit)="addFee()" class="add-fee-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City Name</label>
+                        <input type="text" id="city" formControlName="city" placeholder="e.g. Toronto">
+                    </div>
+                    <div class="form-group">
+                        <label for="fee">Delivery Fee ($)</label>
+                        <input type="number" id="fee" formControlName="fee" step="0.01">
+                    </div>
+                    <div class="form-group action">
+                        <label>&nbsp;</label>
+                        <app-ui-button variant="primary" size="md" [disabled]="feeForm.invalid || isAddingFee">
+                            {{ isAddingFee ? 'Adding...' : 'Add City' }}
+                        </app-ui-button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="fees-list-container">
+                <table class="fees-table">
+                    <thead>
+                        <tr>
+                            <th>City</th>
+                            <th>Province</th>
+                            <th>Fee</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let fee of shippingFees$ | async">
+                            <td>{{ fee.city }}</td>
+                            <td>{{ fee.province }}</td>
+                            <td class="fee-amount">${{ fee.fee | number:'1.2-2' }}</td>
+                            <td>
+                                <button class="delete-btn" (click)="deleteFee(fee.id!)" title="Delete">
+                                    🗑️
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="(shippingFees$ | async)?.length === 0">
+                            <td colspan="4" class="empty-msg">No delivery fees configured yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
