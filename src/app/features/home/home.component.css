@@ -165,6 +165,22 @@
     border-radius: inherit;
 }
 
+/* --- FEATURED SECTION --- */
+.featured-section {
+    padding: 100px 0;
+    background-color: #050505;
+}
+
+.premium-card {
+    border: 1px solid rgba(255, 223, 0, 0.1);
+}
+
+.price-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFDF00;
+}
+
 /* --- SERVICES SECTION --- */
 .services-section {
     padding: 120px 0;
@@ -214,42 +230,15 @@
     gap: 30px;
 }
 
-.service-card {
-    padding: 50px 40px;
-    border-radius: 24px;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-.glass {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 223, 0, 0.4);
-}
-
-.gold-glow {
-    border: 1px solid rgba(255, 223, 0, 0.2);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+.gold-glow-card {
+    border: 1px solid rgba(255, 223, 0, 0.3) !important;
+    box-shadow: 0 0 30px rgba(255, 223, 0, 0.05);
 }
 
 .service-icon {
     font-size: 3rem;
-    margin-bottom: 30px;
-    filter: drop-shadow(0 0 10px rgba(255, 223, 0, 0.3));
-}
-
-.service-card h3 {
-    font-size: 1.5rem;
-    color: #ffffff;
     margin-bottom: 20px;
-    font-weight: 700;
+    filter: drop-shadow(0 0 10px rgba(255, 223, 0, 0.2));
 }
 
 .service-card p {

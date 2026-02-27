@@ -32,6 +32,11 @@
                     <app-ui-card *ngFor="let item of items" [title]="item.name" [subtitle]="item.description"
                         [imageUrl]="item.imageUrl" [hoverable]="true">
                         <p class="price-tag">${{ item.price | number:'1.2-2' }}</p>
+                        <div card-actions>
+                            <app-ui-button variant="primary" size="sm" (onClick)="addToCart(item)">
+                                Add to Cart
+                            </app-ui-button>
+                        </div>
                     </app-ui-card>
                 </div>
 

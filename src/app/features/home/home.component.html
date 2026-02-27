@@ -23,6 +23,27 @@
         </div>
     </section>
 
+    <!-- Featured Delicacies Section -->
+    <section class="featured-section" *ngIf="(featuredItems$ | async) as featuredItems">
+        <div class="section-container" *ngIf="featuredItems.length > 0">
+            <div class="section-header">
+                <span class="sub-heading">Chef's Selection</span>
+                <h2>Featured Delicacies</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="featured-grid">
+                <app-ui-card *ngFor="let item of featuredItems" [title]="item.name" [subtitle]="item.description"
+                    [imageUrl]="item.imageUrl" [hoverable]="true" class="premium-card">
+                    <p class="price-value">${{ item.price | number:'1.2-2' }}</p>
+                    <div card-actions>
+                        <app-ui-button variant="outline" size="sm" [routerLink]="['/menu']">View Detail</app-ui-button>
+                    </div>
+                </app-ui-card>
+            </div>
+        </div>
+    </section>
+
     <!-- Services Section -->
     <section class="services-section">
         <div class="section-container">
@@ -33,29 +54,26 @@
             </div>
 
             <div class="services-grid">
-                <div class="service-card glass">
+                <app-ui-card title="Artisanal Preparation" [hoverable]="true">
                     <div class="service-icon">👨‍🍳</div>
-                    <h3>Artisanal Preparation</h3>
                     <p>Every dish is a masterpiece. Our dedicated team ensures every creation is prepared with
                         meticulous care, ready for your most exclusive gatherings.</p>
                     <div class="service-stat">Signature Craft Standards</div>
-                </div>
+                </app-ui-card>
 
-                <div class="service-card glass">
+                <app-ui-card title="Rare Ingredients" [hoverable]="true">
                     <div class="service-icon">💎</div>
-                    <h3>Rare Ingredients</h3>
                     <p>We source ultra-premium, seasonal ingredients from the world's finest producers, ensuring an
                         explosion of authentic flavors in every bite.</p>
                     <div class="service-stat">100% Traceable Source</div>
-                </div>
+                </app-ui-card>
 
-                <div class="service-card glass gold-glow">
+                <app-ui-card title="Chef's Excellence" [hoverable]="true" class="gold-glow-card">
                     <div class="service-icon">🌟</div>
-                    <h3>Chef's Excellence</h3>
                     <p>Our kitchen is led by award-winning masters who blend tradition with innovation to create dishes
                         that are as beautiful as they are delicious.</p>
                     <div class="service-stat">Michelin Star Standards</div>
-                </div>
+                </app-ui-card>
             </div>
         </div>
     </section>
